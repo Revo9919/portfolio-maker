@@ -1,0 +1,96 @@
+@import './print.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+    --primary: 212 70% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 95%;
+    --secondary-foreground: 220 20% 20%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 9% 40%;
+    --accent: 220 14% 93%;
+    --accent-foreground: 220 20% 14%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 87%;
+    --input: 220 13% 80%;
+    --ring: 212 70% 38%;
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 220 16% 11%;
+    --foreground: 220 14% 92%;
+    --card: 220 15% 14%;
+    --card-foreground: 220 14% 92%;
+    --popover: 220 15% 14%;
+    --popover-foreground: 220 14% 92%;
+    --primary: 210 80% 70%;
+    --primary-foreground: 220 30% 10%;
+    --secondary: 220 12% 20%;
+    --secondary-foreground: 220 14% 92%;
+    --muted: 220 12% 20%;
+    --muted-foreground: 220 9% 68%;
+    --accent: 220 12% 22%;
+    --accent-foreground: 220 14% 92%;
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 11% 26%;
+    --input: 220 11% 34%;
+    --ring: 210 80% 70%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 { @apply mb-4 text-3xl md:text-4xl; }
+  h2 { @apply mb-6 text-2xl; }
+  h3 { @apply mb-2 text-lg; }
+
+  p { @apply mb-4 leading-relaxed; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-border bg-card text-card-foreground;
+  }
+}
+
+/* Text editor */
+.quill .ql-toolbar.ql-snow,
+.quill .ql-container.ql-snow {
+  border-color: hsl(var(--input));
+}
+
+.quill .ql-toolbar { border-radius: 6px 6px 0 0; }
+.quill .ql-container { border-radius: 0 0 6px 6px; font: inherit; }
+
+.dark .quill .ql-stroke { stroke: hsl(var(--foreground)); }
+.dark .quill .ql-editor.ql-blank::before { color: hsl(var(--muted-foreground)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

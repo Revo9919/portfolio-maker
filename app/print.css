@@ -1,0 +1,30 @@
+/* Printing a page that contains .print-content prints only that part. */
+@media print {
+  body:has(.print-content) * {
+    visibility: hidden;
+  }
+
+  body:has(.print-content) .print-content,
+  body:has(.print-content) .print-content * {
+    visibility: visible;
+  }
+
+  .print-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .no-print,
+  .top-nav {
+    display: none !important;
+  }
+
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+}
